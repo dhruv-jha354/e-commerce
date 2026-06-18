@@ -1,0 +1,7 @@
+import { useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { CheckCircle } from "lucide-react";
+const OrderSuccess = () => {
+  const { id } = useParams(); // Scroll to top on mount useEffect(() => { window.scrollTo(0, 0); }, []); return ( <div className="min-h-[70vh] flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50"> <div className="bg-white p-10 rounded-2xl shadow-xl text-center max-w-lg w-full border border-gray-100"> <div className="flex justify-center mb-6"> <CheckCircle className="h-24 w-24 text-green-500" /> </div> <h2 className="text-3xl font-extrabold text-gray-900 mb-4">Payment Successful!</h2> <p className="text-gray-600 mb-2">Thank you for your purchase.</p> <p className="text-gray-600 mb-8"> Your order ID is: <span className="font-bold text-gray-900">{id}</span> </p> <div className="flex flex-col sm:flex-row gap-4 justify-center"> <Link to="/products" className="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg" > Continue Shopping </Link> <Link to="/profile" className="inline-flex justify-center items-center px-6 py-3 border border-gray-300 shadow-sm text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors" > View Orders </Link> </div> </div> </div> );
+};
+export default OrderSuccess;
